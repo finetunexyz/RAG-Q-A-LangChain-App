@@ -1,5 +1,4 @@
-import asyncio
-import nest_asyncio
+
 import streamlit as st
 import os
 from dotenv import load_dotenv
@@ -10,12 +9,7 @@ from langchain.vectorstores import FAISS
 from langchain.chains import RetrievalQA
 
 # ---- Fix for Streamlit + async gRPC ----
-try:
-    asyncio.get_running_loop()
-except RuntimeError:
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-nest_asyncio.apply()
+
 # ----- Snippet for fixing the Streamlit app ScriptRunner.scriptThread ERROR -------
 
 # Step 1: Configurations
